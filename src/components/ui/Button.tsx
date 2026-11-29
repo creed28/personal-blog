@@ -22,8 +22,7 @@ export const buttonVariants = cva(
           'bg-secondary text-secondary-foreground hover:bg-secondary/80',
         ghost: 'hover:bg-accent hover:text-accent-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
-        social:
-          'gap-x-1.5 p-2 font-medium text-brand hover:bg-brand-soft'
+        social: 'gap-x-1.5 p-2 font-medium text-brand hover:bg-brand-soft'
       },
       size: {
         default: 'px-3',
@@ -38,12 +37,12 @@ export const buttonVariants = cva(
       size: 'default'
     }
   }
-)
+);
 
 export type ButtonProps = ComponentProps<'button'> &
   VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-  }
+    asChild?: boolean;
+  };
 
 export const Button = ({
   className,
@@ -52,11 +51,11 @@ export const Button = ({
   asChild = false,
   ...props
 }: ButtonProps) => {
-  const Comp = asChild ? Slot.Root : 'button'
+  const Comp = asChild ? Slot.Root : 'button';
   return (
     <Comp
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />
-  )
-}
+  );
+};

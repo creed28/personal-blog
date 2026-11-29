@@ -7,17 +7,23 @@ import {
 import { ChevronRight } from 'lucide-react';
 
 import AnimatedPage from '@/components/AnimatedPage';
-import { formatDate, getPost, sortOptions, type PostsSearch } from '@/lib/posts';
+import Comments from '@/components/Comments';
+import {
+  formatDate,
+  getPost,
+  sortOptions,
+  type PostsSearch
+} from '@/lib/posts';
 import { pageTitle } from '@/lib/seo';
 
 export const Route = createFileRoute('/posts/$slug')({
   loader: async ({ params }) => {
-    const post = await getPost(params.slug)
+    const post = await getPost(params.slug);
     if (!post) {
-      throw notFound()
+      throw notFound();
     }
 
-    return post
+    return post;
   },
   head: ({ loaderData: post }) => ({
     meta: post
@@ -31,7 +37,7 @@ export const Route = createFileRoute('/posts/$slug')({
       : []
   }),
   component: SinglePostPage
-})
+});
 
 function SinglePostPage() {
   const post = Route.useLoaderData();
@@ -75,24 +81,25 @@ function SinglePostPage() {
           className="prose max-w-none dark:prose-invert prose-headings:font-Rounded1c prose-a:text-brand prose-img:rounded-lg"
           dangerouslySetInnerHTML={{ __html: post.html }}
         />
+        <Comments key={post.slug} slug={post.slug} />
       </div>
     </AnimatedPage>
   );
 }
 
 type BreadcrumbsProps = {
-  title: string
-  fromSearch?: PostsSearch
-}
+  title: string;
+  fromSearch?: PostsSearch;
+};
 
 function Breadcrumbs({ title, fromSearch }: BreadcrumbsProps) {
   const filterLabel = fromSearch?.tags?.length
     ? fromSearch.tags.map(tag => `#${tag}`).join(', ')
-    : fromSearch?.sort && sortOptions[fromSearch.sort]?.label
+    : fromSearch?.sort && sortOptions[fromSearch.sort]?.label;
 
   const linkClass =
-    'underline-offset-4 transition-colors hover:text-brand hover:underline'
-  const separator = <ChevronRight size={14} aria-hidden className="shrink-0" />
+    'underline-offset-4 transition-colors hover:text-brand hover:underline';
+  const separator = <ChevronRight size={14} aria-hidden className="shrink-0" />;
 
   return (
     <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">

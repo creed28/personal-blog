@@ -14,18 +14,18 @@
       href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@100;300;400;500;700;800;900&display=swap"
     />
     <script>
-      ;(function () {
+      (function () {
         try {
-          var stored = localStorage.getItem('theme')
+          var stored = localStorage.getItem('theme');
           var dark =
             stored === 'dark' ||
             ((!stored || stored === 'system') &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches)
-          var root = document.documentElement
-          root.classList.add(dark ? 'dark' : 'light')
-          root.style.colorScheme = dark ? 'dark' : 'light'
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var root = document.documentElement;
+          root.classList.add(dark ? 'dark' : 'light');
+          root.style.colorScheme = dark ? 'dark' : 'light';
         } catch (_) {}
-      })()
+      })();
     </script>
   </head>
   <body class="bg-[#F0E7DB] dark:bg-[#202023]">

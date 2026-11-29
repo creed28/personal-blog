@@ -47,6 +47,6 @@ const SadFace = () => (
       />
     </g>
   </svg>
-)
+);
 
 export default SadFace;

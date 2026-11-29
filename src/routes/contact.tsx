@@ -15,12 +15,12 @@ import { pageTitle } from '@/lib/seo';
 export const Route = createFileRoute('/contact')({
   head: () => ({ meta: [pageTitle('Contact')] }),
   component: ContactPage
-})
+});
 
 type FormSubmitResponse = {
-  success?: boolean | string
-  message?: string
-}
+  success?: boolean | string;
+  message?: string;
+};
 
 async function sendContactMessage(form: FormData) {
   if (form.get('_honey')) return { success: true };
@@ -34,10 +34,10 @@ async function sendContactMessage(form: FormData) {
     body: JSON.stringify({ ...Object.fromEntries(form), _captcha: 'false' })
   });
 
-  const json = (await res.json().catch(() => ({}))) as FormSubmitResponse
+  const json = (await res.json().catch(() => ({}))) as FormSubmitResponse;
   if (!res.ok || String(json.success) !== 'true') {
-    throw new Error(json.message ?? 'Failed to send message')
-  };
+    throw new Error(json.message ?? 'Failed to send message');
+  }
 
   return json;
 }
@@ -51,12 +51,12 @@ function ContactPage() {
     const form = event.currentTarget;
     send.mutate(new FormData(form), {
       onSuccess: () => {
-        form.reset()
-        toast.success('Thanks! Your message has been sent.')
+        form.reset();
+        toast.success('Thanks! Your message has been sent.');
       },
       onError: error => toast.error(error.message)
-    })
-  }
+    });
+  };
 
   return (
     <AnimatedPage>

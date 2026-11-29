@@ -3,12 +3,12 @@ import AnimatedSection from './AnimatedSection';
 import { Button } from './ui/Button';
 
 type SocialsSectionProps = {
-  delay?: number
-  wrapperStyle?: string
-  headingStyle?: string
-  listStyle?: string
-  linkStyle?: string
-}
+  delay?: number;
+  wrapperStyle?: string;
+  headingStyle?: string;
+  listStyle?: string;
+  linkStyle?: string;
+};
 
 const SocialsSection = ({
   delay,
@@ -43,6 +43,6 @@ const SocialsSection = ({
       ))}
     </ul>
   </AnimatedSection>
-)
+);
 
 export default SocialsSection;

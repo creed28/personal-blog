@@ -16,7 +16,7 @@ import { pageTitle } from '@/lib/seo';
 import { cn } from '@/lib/utils';
 
 const isSortKey = (value: unknown): value is SortKey =>
-  typeof value === 'string' && value in sortOptions
+  typeof value === 'string' && value in sortOptions;
 
 export const Route = createFileRoute('/posts/')({
   validateSearch: (search: Record<string, unknown>): PostsSearch => {
@@ -24,21 +24,21 @@ export const Route = createFileRoute('/posts/')({
       ? search.tags
       : typeof search.tags === 'string'
         ? [search.tags]
-        : []
+        : [];
     const tags = raw.filter(
       (tag): tag is string => typeof tag === 'string' && allTags.includes(tag)
-    )
+    );
     return {
       tags: tags.length > 0 ? tags : undefined,
       sort:
         isSortKey(search.sort) && search.sort !== 'newest'
           ? search.sort
           : undefined
-    }
+    };
   },
   head: () => ({ meta: [pageTitle('Posts')] }),
   component: PostsPage
-})
+});
 
 function PostsPage() {
   const search = Route.useSearch();
@@ -53,18 +53,18 @@ function PostsPage() {
     )
     .sort(
       (a, b) => sortOptions[sort].compare(a, b) || b.date.localeCompare(a.date)
-    )
+    );
 
   const toggleTag = (tag: string) => {
     const next = selectedTags.includes(tag)
       ? selectedTags.filter(t => t !== tag)
-      : [...selectedTags, tag]
+      : [...selectedTags, tag];
     navigate({
       search: prev => ({ ...prev, tags: next.length > 0 ? next : undefined }),
       replace: true,
       resetScroll: false
-    })
-  }
+    });
+  };
 
   const setSort = (value: SortKey) =>
     navigate({
@@ -74,14 +74,14 @@ function PostsPage() {
       }),
       replace: true,
       resetScroll: false
-    })
+    });
 
   const clearTags = () =>
     navigate({
       search: prev => ({ ...prev, tags: undefined }),
       replace: true,
       resetScroll: false
-    })
+    });
 
   return (
     <AnimatedPage>
@@ -99,7 +99,7 @@ function PostsPage() {
                   className="flex flex-wrap items-center gap-2"
                 >
                   {allTags.map(tag => {
-                    const active = selectedTags.includes(tag)
+                    const active = selectedTags.includes(tag);
                     return (
                       <button
                         key={tag}
@@ -115,7 +115,7 @@ function PostsPage() {
                       >
                         #{tag}
                       </button>
-                    )
+                    );
                   })}
                   {selectedTags.length > 0 && (
                     <button

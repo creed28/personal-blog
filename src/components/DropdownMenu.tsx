@@ -17,18 +17,18 @@ const DropdownMenu = () => {
       if (!containerRef.current?.contains(event.target as Node)) {
         setIsOpen(false);
       }
-    }
+    };
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setIsOpen(false);
-    }
+    };
 
     window.addEventListener('click', handleClickOutside);
     window.addEventListener('keydown', handleEscape);
     return () => {
       window.removeEventListener('click', handleClickOutside);
       window.removeEventListener('keydown', handleEscape);
-    }
-  }, [isOpen])
+    };
+  }, [isOpen]);
 
   return (
     <div className="relative md:hidden" ref={containerRef}>
@@ -62,6 +62,6 @@ const DropdownMenu = () => {
       )}
     </div>
   );
-}
+};
 
 export default DropdownMenu;

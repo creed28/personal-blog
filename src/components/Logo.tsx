@@ -9,6 +9,6 @@ const Logo = () => (
       Hristo&apos;s Blog
     </p>
   </h1>
-)
+);
 
 export default Logo;

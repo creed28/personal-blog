@@ -10,14 +10,14 @@ import { allTags, formatDate, posts } from '@/lib/posts';
 
 export const Route = createFileRoute('/')({
   component: HomePage
-})
+});
 
 const nowIcons: Record<NowKind, typeof BookOpen> = {
   reading: BookOpen,
   watching: Clapperboard,
   wearing: SprayCan,
   training: Dumbbell
-}
+};
 
 function HomePage() {
   return (
@@ -114,7 +114,7 @@ function Stats() {
     { value: allTags.length, label: allTags.length === 1 ? 'topic' : 'topics' },
     { value: totalMinutes, label: 'min of reading' },
     ...(firstYear ? [{ value: firstYear, label: 'writing since' }] : [])
-  ]
+  ];
 
   return (
     <>
@@ -142,11 +142,11 @@ function Now() {
       <h2 className="articleHeading mt-0">Now</h2>
       <ul className="flex flex-col gap-3">
         {nowItems.map(item => {
-          const value = item.value.trim()
-          const rewatching = item.rewatching?.trim()
-          if (!value && !rewatching) return null
+          const value = item.value.trim();
+          const rewatching = item.rewatching?.trim();
+          if (!value && !rewatching) return null;
 
-          const Icon = nowIcons[item.kind]
+          const Icon = nowIcons[item.kind];
           return (
             <li key={item.kind} className="flex items-start gap-3">
               <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand">
@@ -177,7 +177,7 @@ function Now() {
                 )}
               </div>
             </li>
-          )
+          );
         })}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">

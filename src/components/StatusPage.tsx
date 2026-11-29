@@ -5,10 +5,10 @@ import SadFace from './icons/SadFace';
 import { Button } from './ui/Button';
 
 type StatusPageProps = {
-  title: ReactNode
-  message: ReactNode
-  action?: ReactNode
-}
+  title: ReactNode;
+  message: ReactNode;
+  action?: ReactNode;
+};
 
 const StatusPage = ({ title, message, action }: StatusPageProps) => (
   <section className="container mx-auto max-w-129.5">
@@ -29,6 +29,6 @@ const StatusPage = ({ title, message, action }: StatusPageProps) => (
       </Button>
     </div>
   </section>
-)
+);
 
 export default StatusPage;

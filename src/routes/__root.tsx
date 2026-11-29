@@ -18,11 +18,11 @@ const DeskScene =
       '../components/desk-scene/DeskScene.tsx',
       { eager: true }
     )
-  )[0]?.default ?? (() => null)
+  )[0]?.default ?? (() => null);
 
 type RouterContext = {
-  queryClient: QueryClient
-}
+  queryClient: QueryClient;
+};
 
 const Devtools = import.meta.env.DEV
   ? lazy(async () => {
@@ -30,7 +30,7 @@ const Devtools = import.meta.env.DEV
         await Promise.all([
           import('@tanstack/react-router-devtools'),
           import('@tanstack/react-query-devtools')
-        ])
+        ]);
       return {
         default: () => (
           <>
@@ -38,9 +38,9 @@ const Devtools = import.meta.env.DEV
             <ReactQueryDevtools buttonPosition="bottom-left" />
           </>
         )
-      }
+      };
     })
-  : () => null
+  : () => null;
 
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
@@ -50,21 +50,21 @@ export const Route = createRootRouteWithContext<RouterContext>()({
     ]
   }),
   component: RootLayout
-})
+});
 
 function RootLayout() {
   const showDeskScene = useMatches({
     select: matches => {
-      const page = matches.at(-1)
+      const page = matches.at(-1);
       return (
         page !== undefined &&
         page.routeId !== rootRouteId &&
         page.routeId !== '/posts/$slug' &&
         page.status !== 'error' &&
         page.status !== 'notFound'
-      )
+      );
     }
-  })
+  });
 
   return (
     <>

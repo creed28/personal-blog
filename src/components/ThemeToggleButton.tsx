@@ -33,6 +33,6 @@ const ThemeToggleButton = () => {
       </motion.div>
     </AnimatePresence>
   );
-}
+};
 
 export default ThemeToggleButton;

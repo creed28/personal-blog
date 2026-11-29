@@ -11,13 +11,15 @@ import { pageTitle } from '@/lib/seo';
 export const Route = createFileRoute('/about')({
   head: () => ({ meta: [pageTitle('About')] }),
   component: AboutPage
-})
+});
 
 const timeline = [
   { year: '2002', content: <>Born in Asenovgrad, Bulgaria.</> },
   {
     year: '2019',
-    content: <>Wrote my first lines of code and got into software development.</>
+    content: (
+      <>Wrote my first lines of code and got into software development.</>
+    )
   },
   {
     year: '2021',
@@ -60,7 +62,7 @@ const timeline = [
       </>
     )
   }
-]
+];
 
 function AboutPage() {
   return (
@@ -93,19 +95,14 @@ function AboutPage() {
           <h3 className="articleHeading">Why I made this</h3>
           <p className="mb-2 leading-relaxed">
             I created this blog as a personal diary of sorts, a place to write
-            about the things I care about: film, literature, fragrance,
-            fashion, fitness, sport, software development, and the odd
-            slice-of-life piece. Everything here is written and curated by me.
-            It&apos;s where I share my thoughts, experiences, and
-            recommendations. No sign-ups, no feeds, just the writing. Feel free
-            to read along.
+            about the things I care about: film, literature, fragrance, fashion,
+            fitness, sport, software development, and the odd slice-of-life
+            piece. Everything here is written and curated by me. It&apos;s where
+            I share my thoughts, experiences, and recommendations. No sign-ups,
+            no feeds, just the writing. Feel free to read along.
           </p>
           <Button asChild variant="social" className="-ml-2 inline-flex">
-            <a
-              href={SOURCE_REPO_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href={SOURCE_REPO_URL} target="_blank" rel="noopener noreferrer">
               View source
               <IoIosArrowForward className="mt-0.5" />
             </a>

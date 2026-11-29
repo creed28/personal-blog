@@ -9,8 +9,7 @@ const MainMenu = () => (
           to={link.to}
           className="linkItem"
           activeProps={{
-            className:
-              'bg-brand-soft text-[#1A202C] dark:text-[#EDEDED]'
+            className: 'bg-brand-soft text-[#1A202C] dark:text-[#EDEDED]'
           }}
         >
           {link.icon}
@@ -19,6 +18,6 @@ const MainMenu = () => (
       </li>
     ))}
   </ul>
-)
+);
 
 export default MainMenu;

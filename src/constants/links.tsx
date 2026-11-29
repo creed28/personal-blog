@@ -4,23 +4,23 @@ import { FaDiscord } from 'react-icons/fa';
 import { BookOpen, Mail, UserRound } from 'lucide-react';
 
 export type NavLink = {
-  to: '/posts' | '/about' | '/contact'
-  content: string
-  icon: ReactNode
-}
+  to: '/posts' | '/about' | '/contact';
+  content: string;
+  icon: ReactNode;
+};
 
 export type SocialLink = {
-  href: string
-  title: string
-  icon: ReactNode
-  text: string
-}
+  href: string;
+  title: string;
+  icon: ReactNode;
+  text: string;
+};
 
 export const navLinks: NavLink[] = [
   { to: '/posts', content: 'Posts', icon: <BookOpen size={15} /> },
   { to: '/about', content: 'About', icon: <UserRound size={15} /> },
   { to: '/contact', content: 'Contact Me', icon: <Mail size={15} /> }
-]
+];
 
 export const socialLinks: SocialLink[] = [
   {
@@ -47,7 +47,7 @@ export const socialLinks: SocialLink[] = [
     icon: <FaDiscord size={20} />,
     text: 'creed'
   }
-]
+];
 
 export const CONTACT_EMAIL = 'hristozagorliev283@gmail.com';
 

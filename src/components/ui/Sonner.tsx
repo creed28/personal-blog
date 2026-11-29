@@ -37,4 +37,4 @@ export const Toaster = ({ toastOptions, ...props }: ToasterProps) => {
       {...props}
     />
   );
-}
+};

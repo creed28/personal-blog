@@ -4,11 +4,13 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import markdown from './plugins/markdown.ts';
+import apiDev from './plugins/api-dev.ts';
 
 export default defineConfig({
   plugins: [
     tanstackRouter({ target: 'react', autoCodeSplitting: true }),
     markdown(),
+    apiDev(),
     react(),
     tailwindcss()
   ],
@@ -24,4 +26,4 @@ export default defineConfig({
   preview: {
     port: 3000
   }
-})
+});

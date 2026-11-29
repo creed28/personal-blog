@@ -1,21 +1,21 @@
 import { loaders, posts as allPosts } from 'virtual:posts';
 
 export type PostMeta = {
-  slug: string
-  title: string
-  date: string
-  description?: string
-  cover?: string
-  tags: string[]
-  private: boolean
-  readingTime: number
-}
+  slug: string;
+  title: string;
+  date: string;
+  description?: string;
+  cover?: string;
+  tags: string[];
+  private: boolean;
+  readingTime: number;
+};
 
-export type Post = PostMeta & { html: string }
+export type Post = PostMeta & { html: string };
 
 export const posts: PostMeta[] = [...allPosts].sort((a, b) =>
   b.date.localeCompare(a.date)
-)
+);
 
 export const sortOptions = {
   newest: {
@@ -34,30 +34,30 @@ export const sortOptions = {
     label: 'Longest read',
     compare: (a: PostMeta, b: PostMeta) => b.readingTime - a.readingTime
   }
-} as const
+} as const;
 
-export type SortKey = keyof typeof sortOptions
+export type SortKey = keyof typeof sortOptions;
 
 export type PostsSearch = {
-  tags?: string[]
-  sort?: SortKey
-}
+  tags?: string[];
+  sort?: SortKey;
+};
 
 declare module '@tanstack/react-router' {
   interface HistoryState {
-    postsSearch?: PostsSearch
+    postsSearch?: PostsSearch;
   }
 }
 
 export const allTags: string[] = [
   ...new Set(posts.flatMap(post => post.tags))
-].sort((a, b) => a.localeCompare(b))
+].sort((a, b) => a.localeCompare(b));
 
 export async function getPost(slug: string): Promise<Post | undefined> {
-  const meta = posts.find(post => post.slug === slug)
-  const load = loaders[slug]
-  if (!meta || !load) return undefined
-  return { ...meta, html: await load() }
+  const meta = posts.find(post => post.slug === slug);
+  const load = loaders[slug];
+  if (!meta || !load) return undefined;
+  return { ...meta, html: await load() };
 }
 
 export const formatDate = (date: string) =>
@@ -65,4 +65,4 @@ export const formatDate = (date: string) =>
     year: 'numeric',
     month: 'long',
     day: 'numeric'
-  })
+  });

@@ -4,9 +4,9 @@ export default {
   singleQuote: true,
   bracketSpacing: true,
   endOfLine: 'lf',
-  semi: false,
+  semi: true,
   tabWidth: 2,
   trailingComma: 'none',
   plugins: ['prettier-plugin-tailwindcss'],
   tailwindStylesheet: './src/styles/style.css'
-}
+};

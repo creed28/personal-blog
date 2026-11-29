@@ -17,7 +17,7 @@ const DeskScene = () => {
   useEffect(() => {
     themeRef.current = resolvedTheme;
     sceneRef.current?.setTheme(resolvedTheme);
-  }, [resolvedTheme])
+  }, [resolvedTheme]);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -40,14 +40,14 @@ const DeskScene = () => {
       })
       .catch(() => {
         if (!cancelled) setStatus('failed');
-      })
+      });
 
     return () => {
-      cancelled = true
-      sceneRef.current?.dispose()
-      sceneRef.current = null
-    }
-  }, [])
+      cancelled = true;
+      sceneRef.current?.dispose();
+      sceneRef.current = null;
+    };
+  }, []);
 
   if (status === 'failed') return null;
 
@@ -72,6 +72,6 @@ const DeskScene = () => {
       )}
     </div>
   );
-}
+};
 
 export default DeskScene;

@@ -1,4 +1,4 @@
-import * as THREE from 'three'
+import * as THREE from 'three';
 
 export const COLORS = {
   skin: 0xf2c4a8,
@@ -39,24 +39,24 @@ export const COLORS = {
     0xc9584c, 0xe0b34a, 0x4f7cac, 0x6e9c77, 0x8a6fa8, 0xe7dfcf, 0xd88c5a,
     0x5b8f8a
   ]
-}
+};
 
 const standard = (
   color: THREE.ColorRepresentation,
   roughness = 0.8,
   params: THREE.MeshStandardMaterialParameters = {}
-) => new THREE.MeshStandardMaterial({ color, roughness, ...params })
+) => new THREE.MeshStandardMaterial({ color, roughness, ...params });
 
 export function createMaterials() {
-  const covers = new Map<number, THREE.MeshStandardMaterial>()
+  const covers = new Map<number, THREE.MeshStandardMaterial>();
   return {
     bookCover(color: number) {
-      let material = covers.get(color)
+      let material = covers.get(color);
       if (!material) {
-        material = standard(color, 0.7)
-        covers.set(color, material)
+        material = standard(color, 0.7);
+        covers.set(color, material);
       }
-      return material
+      return material;
     },
     skin: standard(COLORS.skin, 0.6),
     face: standard(0xffffff, 0.6, { vertexColors: true }),
@@ -107,7 +107,7 @@ export function createMaterials() {
     leafLight: standard(COLORS.leafLight, 0.6),
     rug: standard(COLORS.rug, 1),
     rugInner: standard(COLORS.rugInner, 1)
-  }
+  };
 }
 
-export type Materials = ReturnType<typeof createMaterials>
+export type Materials = ReturnType<typeof createMaterials>;

@@ -61,11 +61,11 @@ The whole `content/` folder is git-ignored: no post, public or private, is ever
 committed, so deleting a post here really deletes its source. Posts reach Vercel
 only as compiled HTML inside the build (see [Deployment](#deployment-vercel)).
 
-| Where the post lives               | Live site | Git / GitHub | Vercel                     |
-| ---------------------------------- | --------- | ------------ | -------------------------- |
-| `content/posts/`                   | shown     | never        | compiled into the build    |
-| `content/posts/` + `private: true` | hidden    | never        | left out of the build      |
-| `content/private/`                 | hidden    | never        | left out of the build      |
+| Where the post lives               | Live site | Git / GitHub | Vercel                  |
+| ---------------------------------- | --------- | ------------ | ----------------------- |
+| `content/posts/`                   | shown     | never        | compiled into the build |
+| `content/posts/` + `private: true` | hidden    | never        | left out of the build   |
+| `content/private/`                 | hidden    | never        | left out of the build   |
 
 Private posts show up in `npm run dev` with a "private" badge. To publish one,
 move its folder to `content/posts/` (or drop `private: true`).

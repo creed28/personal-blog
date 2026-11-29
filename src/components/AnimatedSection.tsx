@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { motion } from 'motion/react';
 
 type AnimatedSectionProps = {
-  children: ReactNode
-  delay?: number
-}
+  children: ReactNode;
+  delay?: number;
+};
 
 const AnimatedSection = ({ children, delay }: AnimatedSectionProps) => (
   <motion.section
@@ -14,6 +14,6 @@ const AnimatedSection = ({ children, delay }: AnimatedSectionProps) => (
   >
     {children}
   </motion.section>
-)
+);
 
 export default AnimatedSection;

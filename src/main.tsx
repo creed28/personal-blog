@@ -33,11 +33,11 @@ const router = createRouter({
       action={<Button onClick={reset}>Try again</Button>}
     />
   )
-})
+});
 
 declare module '@tanstack/react-router' {
   interface Register {
-    router: typeof router
+    router: typeof router;
   }
 }
 
@@ -49,4 +49,4 @@ createRoot(document.getElementById('root')!).render(
       </ThemeProvider>
     </QueryClientProvider>
   </StrictMode>
-)
+);

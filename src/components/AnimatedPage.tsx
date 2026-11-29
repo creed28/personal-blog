@@ -5,7 +5,7 @@ const variants: Variants = {
   hidden: { opacity: 0, x: 0, y: 20 },
   enter: { opacity: 1, x: 0, y: 0 },
   exit: { opacity: 0, x: 0, y: 20 }
-}
+};
 
 const AnimatedPage = ({ children }: { children: ReactNode }) => (
   <motion.article
@@ -18,6 +18,6 @@ const AnimatedPage = ({ children }: { children: ReactNode }) => (
   >
     {children}
   </motion.article>
-)
+);
 
 export default AnimatedPage;
