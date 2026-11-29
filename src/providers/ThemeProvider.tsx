@@ -50,7 +50,8 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(readStoredTheme);
   const systemTheme = useSyncExternalStore(
     subscribeToSystemTheme,
-    getSystemTheme
+    getSystemTheme,
+    () => 'light' as const
   );
   const resolvedTheme = theme === 'system' ? systemTheme : theme;
 

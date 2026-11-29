@@ -14,7 +14,20 @@ import {
   sortOptions,
   type PostsSearch
 } from '@/lib/posts';
-import { pageTitle } from '@/lib/seo';
+import { breadcrumbSchema, personSchema, seo, shareImageUrl } from '@/lib/seo';
+import { SITE_URL, absoluteUrl } from '@/lib/site';
+
+const excerpt = (html: string) => {
+  const text = html
+    .replace(/<pre[\s\S]*?<\/pre>/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > 155
+    ? `${text.slice(0, 155).replace(/\s+\S*$/, '')}…`
+    : text;
+};
 
 export const Route = createFileRoute('/posts/$slug')({
   loader: async ({ params }) => {
@@ -25,17 +38,44 @@ export const Route = createFileRoute('/posts/$slug')({
 
     return post;
   },
-  head: ({ loaderData: post }) => ({
-    meta: post
-      ? [
-          pageTitle(post.title),
-          { name: 'description', content: post.description ?? post.title },
-          { property: 'og:title', content: post.title },
-          { property: 'og:type', content: 'article' },
-          ...(post.cover ? [{ property: 'og:image', content: post.cover }] : [])
-        ]
-      : []
-  }),
+  head: ({ loaderData: post }) => {
+    if (!post) return {};
+
+    const path = `/posts/${post.slug}`;
+    const description = post.description ?? excerpt(post.html);
+
+    return seo({
+      title: post.title,
+      description,
+      path,
+      type: 'article',
+      image: post.cover,
+      imageAlt: post.title,
+      article: { publishedTime: post.date },
+      jsonLd: [
+        {
+          '@type': 'BlogPosting',
+          headline: post.title,
+          description,
+          url: absoluteUrl(path),
+          mainEntityOfPage: absoluteUrl(path),
+          datePublished: post.date,
+          dateModified: post.date,
+          image: shareImageUrl(post.cover),
+          keywords: post.tags.join(', '),
+          timeRequired: `PT${post.readingTime}M`,
+          inLanguage: 'en',
+          author: personSchema,
+          publisher: { '@id': `${SITE_URL}/#person` }
+        },
+        breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Posts', path: '/posts' },
+          { name: post.title, path }
+        ])
+      ]
+    });
+  },
   component: SinglePostPage
 });
 

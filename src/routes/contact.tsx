@@ -10,10 +10,16 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Textarea } from '@/components/ui/Textarea';
 import { CONTACT_EMAIL } from '@/constants/links';
-import { pageTitle } from '@/lib/seo';
+import { seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/contact')({
-  head: () => ({ meta: [pageTitle('Contact')] }),
+  head: () =>
+    seo({
+      title: 'Contact',
+      description:
+        'Get in touch with Hristo Zagorliev by email, through the contact form or on social media.',
+      path: '/contact'
+    }),
   component: ContactPage
 });
 
@@ -60,9 +66,9 @@ function ContactPage() {
 
   return (
     <AnimatedPage>
-      <h2 className="text-center font-Rounded1c text-[1.875rem] font-bold dark:text-[#EEEEEE]">
+      <h1 className="text-center font-Rounded1c text-[1.875rem] font-bold dark:text-[#EEEEEE]">
         Contact Me
-      </h2>
+      </h1>
       <p className="mt-1 text-center dark:text-[#EEEEEE]">
         Get in touch with me directly at&nbsp;
         <a

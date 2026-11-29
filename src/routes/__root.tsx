@@ -11,6 +11,7 @@ import type { QueryClient } from '@tanstack/react-query';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import { Toaster } from '@/components/ui/Sonner';
+import { AUTHOR, SITE_DESCRIPTION, SITE_LOCALE, SITE_NAME } from '@/lib/site';
 
 const DeskScene =
   Object.values(
@@ -45,8 +46,21 @@ const Devtools = import.meta.env.DEV
 export const Route = createRootRouteWithContext<RouterContext>()({
   head: () => ({
     meta: [
-      { title: "Homepage | Hristo's Blog" },
-      { name: 'description', content: "Hristo Zagorliev's personal blog" }
+      { title: SITE_NAME },
+      { name: 'description', content: SITE_DESCRIPTION },
+      { name: 'author', content: AUTHOR.name },
+      { property: 'og:site_name', content: SITE_NAME },
+      { property: 'og:locale', content: SITE_LOCALE },
+      { property: 'og:type', content: 'website' },
+      { name: 'twitter:card', content: 'summary' }
+    ],
+    links: [
+      {
+        rel: 'alternate',
+        type: 'application/rss+xml',
+        title: SITE_NAME,
+        href: '/rss.xml'
+      }
     ]
   }),
   component: RootLayout
@@ -68,7 +82,7 @@ function RootLayout() {
 
   return (
     <>
-      <HeadContent />
+      {!import.meta.env.SSR && <HeadContent />}
       <Navbar />
       <main className="mx-auto max-w-204 px-6 pt-24">
         {showDeskScene && <DeskScene />}

@@ -19,7 +19,7 @@ const SocialsSection = ({
 }: SocialsSectionProps) => (
   <AnimatedSection delay={delay}>
     <div className={wrapperStyle}>
-      <h3 className={headingStyle}>My links</h3>
+      <h2 className={headingStyle}>My links</h2>
     </div>
     <ul className={listStyle}>
       {socialLinks.map(link => (

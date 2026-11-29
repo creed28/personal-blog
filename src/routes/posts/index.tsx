@@ -12,7 +12,8 @@ import {
   type PostsSearch,
   type SortKey
 } from '@/lib/posts';
-import { pageTitle } from '@/lib/seo';
+import { breadcrumbSchema, seo } from '@/lib/seo';
+import { SITE_NAME, absoluteUrl } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
 const isSortKey = (value: unknown): value is SortKey =>
@@ -36,7 +37,30 @@ export const Route = createFileRoute('/posts/')({
           : undefined
     };
   },
-  head: () => ({ meta: [pageTitle('Posts')] }),
+  head: () =>
+    seo({
+      title: 'Posts',
+      description:
+        'All posts on film, books, fragrance, fitness, software development and everyday life, filterable by topic.',
+      path: '/posts',
+      jsonLd: [
+        {
+          '@type': 'Blog',
+          name: SITE_NAME,
+          url: absoluteUrl('/posts'),
+          blogPost: posts.map(post => ({
+            '@type': 'BlogPosting',
+            headline: post.title,
+            url: absoluteUrl(`/posts/${post.slug}`),
+            datePublished: post.date
+          }))
+        },
+        breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Posts', path: '/posts' }
+        ])
+      ]
+    }),
   component: PostsPage
 });
 
@@ -86,7 +110,7 @@ function PostsPage() {
   return (
     <AnimatedPage>
       <div className="dark:text-[#EEEEEE]">
-        <h2 className="articleHeading">Posts</h2>
+        <h1 className="articleHeading">Posts</h1>
         {posts.length === 0 ? (
           <p className="text-muted-foreground">No posts yet.</p>
         ) : (
@@ -191,14 +215,14 @@ function PostsPage() {
                             className="mb-3 aspect-video w-full rounded-lg object-cover"
                           />
                         )}
-                        <h3 className="font-Rounded1c text-lg font-bold underline-offset-4 group-hover:underline">
+                        <h2 className="font-Rounded1c text-lg font-bold underline-offset-4 group-hover:underline">
                           {post.title}
                           {post.private && (
                             <span className="ml-2 text-xs text-red-500">
                               private
                             </span>
                           )}
-                        </h3>
+                        </h2>
                         <p className="text-sm text-muted-foreground">
                           {formatDate(post.date)} · {post.readingTime} min read
                         </p>

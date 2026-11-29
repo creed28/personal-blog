@@ -6,10 +6,26 @@ import AnimatedSection from '@/components/AnimatedSection';
 import SocialsSection from '@/components/SocialsSection';
 import { Button } from '@/components/ui/Button';
 import { SOURCE_REPO_URL } from '@/constants/links';
-import { pageTitle } from '@/lib/seo';
+import { breadcrumbSchema, personSchema, seo } from '@/lib/seo';
 
 export const Route = createFileRoute('/about')({
-  head: () => ({ meta: [pageTitle('About')] }),
+  head: () =>
+    seo({
+      title: 'About',
+      description:
+        'Hristo Zagorliev is a software developer from Asenovgrad, Bulgaria. Cinephile, bookworm and fragrance enthusiast, and the author of this blog.',
+      path: '/about',
+      type: 'profile',
+      image: '/assets/images/hristo.png',
+      imageAlt: 'Hristo Zagorliev',
+      jsonLd: [
+        { '@type': 'ProfilePage', mainEntity: personSchema },
+        breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'About', path: '/about' }
+        ])
+      ]
+    }),
   component: AboutPage
 });
 
@@ -72,9 +88,9 @@ function AboutPage() {
       </div>
       <div className="flex flex-col items-center gap-2 md:flex-row md:gap-0 dark:text-[#EEEEEE]">
         <div className="grow">
-          <h2 className="font-Rounded1c text-[1.875rem] font-bold">
+          <h1 className="font-Rounded1c text-[1.875rem] font-bold">
             Hristo Zagorliev
-          </h2>
+          </h1>
           <p className="text-[14px] md:text-[1rem]">
             Cinephile / Bookworm / Developer
           </p>
@@ -92,7 +108,7 @@ function AboutPage() {
       </div>
       <div className="dark:text-[#EEEEEE]">
         <AnimatedSection delay={0.1}>
-          <h3 className="articleHeading">Why I made this</h3>
+          <h2 className="articleHeading">Why I made this</h2>
           <p className="mb-2 leading-relaxed">
             I created this blog as a personal diary of sorts, a place to write
             about the things I care about: film, literature, fragrance, fashion,
@@ -109,7 +125,7 @@ function AboutPage() {
           </Button>
         </AnimatedSection>
         <AnimatedSection delay={0.2}>
-          <h3 className="articleHeading">About me</h3>
+          <h2 className="articleHeading">About me</h2>
           <ol className="timeline">
             {timeline.map(item => (
               <li key={item.year} className="timelineItem">

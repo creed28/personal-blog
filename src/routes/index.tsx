@@ -7,8 +7,28 @@ import AnimatedSection from '@/components/AnimatedSection';
 import { Button } from '@/components/ui/Button';
 import { nowItems, nowUpdated, type NowKind } from '@/constants/now';
 import { allTags, formatDate, posts } from '@/lib/posts';
+import { personSchema, seo } from '@/lib/seo';
+import { HOME_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const Route = createFileRoute('/')({
+  head: () =>
+    seo({
+      fullTitle: HOME_TITLE,
+      description: SITE_DESCRIPTION,
+      path: '/',
+      jsonLd: [
+        {
+          '@type': 'WebSite',
+          '@id': `${SITE_URL}/#website`,
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          description: SITE_DESCRIPTION,
+          inLanguage: 'en',
+          author: { '@id': `${SITE_URL}/#person` }
+        },
+        personSchema
+      ]
+    }),
   component: HomePage
 });
 
@@ -22,6 +42,9 @@ const nowIcons: Record<NowKind, typeof BookOpen> = {
 function HomePage() {
   return (
     <AnimatedPage>
+      <h1 className="sr-only">
+        {SITE_NAME}: notes on film, books, fragrance, fitness and code
+      </h1>
       <div className="grid gap-8 md:grid-cols-5 dark:text-[#EEEEEE]">
         <div className="md:col-span-3">
           <AnimatedSection>

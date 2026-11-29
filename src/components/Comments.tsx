@@ -74,8 +74,10 @@ export default function Comments({ slug }: CommentsProps) {
     }
   });
 
-  const [email, setEmail] = useState(
-    () => localStorage.getItem(EMAIL_STORAGE_KEY) ?? ''
+  const [email, setEmail] = useState(() =>
+    typeof localStorage === 'undefined'
+      ? ''
+      : (localStorage.getItem(EMAIL_STORAGE_KEY) ?? '')
   );
   const [body, setBody] = useState('');
 
